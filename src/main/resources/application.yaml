@@ -1,3 +1,8 @@
 spring:
   application:
     name: vehicle-relocation-service
+jwt:
+  secret: ${JWT.SECRET}
+  expiration:
+    access: ${JWT.EXPIRATION.ACCESS}
+    refresh: ${JWT.EXPIRATION.REFRESH}
