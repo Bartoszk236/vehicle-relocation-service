@@ -1,8 +1,27 @@
 spring:
   application:
     name: vehicle-relocation-service
+
+  datasource:
+    url: ${DATABASE.URL}
+    username: ${DATABASE.USERNAME}
+    password: ${DATABASE.PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+
 jwt:
   secret: ${JWT.SECRET}
   expiration:
     access: ${JWT.EXPIRATION.ACCESS}
     refresh: ${JWT.EXPIRATION.REFRESH}
+
+logging:
+  level:
+    org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer: ERROR
