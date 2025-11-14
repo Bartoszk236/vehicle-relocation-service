@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1763148148737-1
+      author: bartoszkocylo
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_users
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: identity_id
+                  type: VARCHAR
+              - column:
+                  name: created_at
+                  type: DATETIME
+              - column:
+                  name: updated_at
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                  name: email
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: password
+                  type: VARCHAR(255)
+              - column:
+                  name: role
+                  type: VARCHAR(255)
+            tableName: users
+      rollback:
+        - dropTable:
+            tableName: users
+  - changeSet:
+      id: 1763148148737-2
+      author: bartoszkocylo
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: email
+            constraintName: uc_users_email
+            tableName: users
+      rollback:
+        - dropUniqueConstraint:
+            tableName: users
+            constraintName: uc_users_email
+  - changeSet:
+      id: 1763148148737-3
+      author: bartoszkocylo
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: identity_id
+            constraintName: uc_users_identity
+            tableName: users
+      rollback:
+        - dropUniqueConstraint:
+            tableName: users
+            constraintName: uc_users_identity

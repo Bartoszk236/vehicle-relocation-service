@@ -1,4 +1,4 @@
-package com.reloation.vehicle_relocation_service;
+package com.relocation;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

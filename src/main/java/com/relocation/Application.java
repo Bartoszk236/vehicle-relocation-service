@@ -1,4 +1,4 @@
-package com.reloation.vehicle_relocation_service;
+package com.relocation;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
